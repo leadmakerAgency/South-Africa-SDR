@@ -4,6 +4,7 @@ slug: "outsourcing-sdrs-to-south-africa-2026-cost-and-roi-guide"
 date: "2026-11-30"
 draft: false
 excerpt: "Compare South African SDR costs vs. US/UK hires, LatAm, and the Philippines. Real 2026 pricing, cost-per-meeting math, 21-day ramp plan, and agency red flags."
+featured_image: "/media/outsourcing-sdrs-to-south-africa-2026-cost-and-roi-guide.png"
 hero_emoji: "📈"
 ---
 
