@@ -21,6 +21,9 @@ module.exports = function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy("testimonials.json");
   eleventyConfig.addPassthroughCopy("index.html");
   eleventyConfig.addPassthroughCopy("404.html");
+  // Google Search Console HTML-file verification. Must stay at the site root,
+  // unmodified, and be served without any redirect (see vercel.json).
+  eleventyConfig.addPassthroughCopy("google7bfcc1dea6108062.html");
 
   const staticDirs = [
     "about",
