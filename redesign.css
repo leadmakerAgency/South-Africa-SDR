@@ -407,3 +407,180 @@ select {
 .blog-site-footer .footer-cookie-settings:hover {
   color: #02403D;
 }
+
+/* =========================================================
+   12 · SA TEAM PAGE (/sa-team/) — South African flag accents
+   Flag palette: green #007749 · gold #FFB81C · red #E03C31
+                 blue #001489 · black #000 · white #FFF
+   ========================================================= */
+
+.sat-page {
+  --sa-green: #007749;
+  --sa-gold: #FFB81C;
+  --sa-red: #E03C31;
+  --sa-blue: #001489;
+  --sa-black: #000000;
+  --sa-ribbon: linear-gradient(90deg, #007749 0 20%, #FFB81C 20% 36%, #000000 36% 52%, #E03C31 52% 68%, #FFFFFF 68% 80%, #001489 80% 100%);
+}
+
+.sa-flag { display: block; width: 100%; height: auto; }
+.sa-flag-xs { width: 20px; height: auto; border-radius: 2px; box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.08); flex-shrink: 0; }
+
+/* Hero flag card */
+.sat-flag-card {
+  position: relative;
+  background: rgba(250, 248, 242, 0.06);
+  border: 1px solid rgba(250, 248, 242, 0.14);
+  border-radius: var(--radius-lg);
+  padding: 28px;
+  box-shadow: var(--shadow-float);
+  backdrop-filter: blur(6px);
+}
+.sa-flag-hero { border-radius: 14px; box-shadow: 0 18px 40px rgba(0, 0, 0, 0.28); }
+.sat-powered {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 22px;
+  padding: 12px 18px;
+  border-radius: var(--radius-pill);
+  background: rgba(1, 43, 40, 0.55);
+  border: 1px solid rgba(255, 184, 28, 0.45);
+  color: var(--cream);
+  text-decoration: none;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+.sat-powered:hover { border-color: var(--sa-gold); transform: translateY(-2px); }
+.sat-powered-label { font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(250, 248, 242, 0.75); }
+.sat-powered img { height: 26px; width: auto; display: block; }
+
+/* Six-colour ribbon under the hero */
+.sa-stripe { display: flex; height: 8px; }
+.sa-stripe span { flex: 1; }
+.sa-stripe span:nth-child(1) { background: #007749; }
+.sa-stripe span:nth-child(2) { background: #FFB81C; }
+.sa-stripe span:nth-child(3) { background: #000000; }
+.sa-stripe span:nth-child(4) { background: #E03C31; }
+.sa-stripe span:nth-child(5) { background: #FFFFFF; }
+.sa-stripe span:nth-child(6) { background: #001489; }
+
+/* Filters */
+.sat-filters { display: flex; flex-wrap: wrap; justify-content: flex-start; gap: 10px; margin: 8px 0 14px; }
+.sat-filter {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: inherit;
+  font-size: 14.5px;
+  font-weight: 600;
+  padding: 10px 18px;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(2, 64, 61, 0.18);
+  background: #FFFFFF;
+  color: var(--green);
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+.sat-filter:hover { border-color: var(--sa-green); transform: translateY(-1px); }
+.sat-filter:focus-visible { outline: 3px solid var(--sa-gold); outline-offset: 2px; }
+.sat-filter.is-active { background: var(--sa-green); border-color: var(--sa-green); color: #FFFFFF; box-shadow: 0 8px 20px rgba(0, 119, 73, 0.25); }
+.sat-filter-count {
+  min-width: 22px;
+  height: 22px;
+  padding: 0 6px;
+  border-radius: var(--radius-pill);
+  background: rgba(2, 64, 61, 0.08);
+  font-size: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.sat-filter.is-active .sat-filter-count { background: var(--sa-gold); color: var(--sa-black); }
+.sat-status { text-align: left; font-size: 14px; color: rgba(30, 38, 34, 0.6); margin-bottom: 32px; }
+
+/* Cards */
+.sat-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+.sat-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  background: #FFFFFF;
+  border: 0.5px solid rgba(2, 64, 61, 0.1);
+  border-radius: var(--radius-card);
+  padding: 40px 26px 28px;
+  overflow: hidden;
+  box-shadow: 0 8px 24px rgba(30, 38, 34, 0.05);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.sat-card[hidden] { display: none; }
+.sat-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-soft); }
+.sat-card-stripe { position: absolute; top: 0; left: 0; right: 0; height: 6px; background: var(--sa-ribbon); }
+.sat-avatar {
+  width: 112px;
+  height: 112px;
+  border-radius: 50%;
+  padding: 4px;
+  background: conic-gradient(#007749 0 25%, #FFB81C 25% 40%, #E03C31 40% 60%, #001489 60% 85%, #000000 85% 100%);
+  margin-bottom: 18px;
+}
+.sat-avatar img,
+.sat-initials {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  border: 3px solid #FFFFFF;
+  object-fit: cover;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.sat-initials {
+  background: linear-gradient(145deg, var(--green) 0%, #012B28 100%);
+  color: var(--cream);
+  font-family: var(--font-serif);
+  font-size: 34px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+.sat-name { font-size: 21px; margin-bottom: 4px; }
+.sat-role { font-size: 14.5px; color: rgba(30, 38, 34, 0.7); margin-bottom: 10px; }
+.sat-loc { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; color: var(--sa-green); margin-bottom: 16px; }
+.sat-chips { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin: 0 0 16px; padding: 0; }
+.sat-chip { font-size: 12.5px; font-weight: 600; padding: 5px 12px; border-radius: var(--radius-pill); border: 1px solid; }
+.sat-chip-accounting-booking { color: #005A37; background: rgba(0, 119, 73, 0.08); border-color: rgba(0, 119, 73, 0.3); }
+.sat-chip-real-estate-mortgage { color: #7A5200; background: rgba(255, 184, 28, 0.14); border-color: rgba(255, 184, 28, 0.55); }
+.sat-chip-insurance { color: #B02A22; background: rgba(224, 60, 49, 0.08); border-color: rgba(224, 60, 49, 0.35); }
+.sat-chip-saas-tech { color: var(--sa-blue); background: rgba(0, 20, 137, 0.07); border-color: rgba(0, 20, 137, 0.3); }
+.sat-summary { font-size: 14.5px; line-height: 1.55; color: rgba(30, 38, 34, 0.72); margin-bottom: 22px; }
+.sat-actions { margin-top: auto; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+.sat-btn { padding: 11px 20px; font-size: 14.5px; white-space: normal; }
+
+/* Empty state */
+.sat-empty {
+  max-width: 560px;
+  margin: 8px auto 0;
+  text-align: center;
+  background: #FFFFFF;
+  border-radius: var(--radius-card);
+  padding: 36px 28px;
+  border-top: 6px solid var(--sa-gold);
+  box-shadow: 0 8px 24px rgba(30, 38, 34, 0.05);
+}
+.sat-empty[hidden] { display: none; }
+.sat-empty h3 { margin-bottom: 8px; }
+.sat-empty p { color: rgba(30, 38, 34, 0.72); margin-bottom: 20px; }
+
+.sat-why { padding-top: 0; }
+.sat-why-link { text-align: center; margin-top: 28px; }
+.sat-why-link a { color: var(--green); font-weight: 600; text-decoration: underline; text-decoration-color: var(--sa-gold); text-underline-offset: 4px; }
+
+@media (max-width: 960px) {
+  .sat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 640px) {
+  .sat-grid { grid-template-columns: 1fr; }
+  .sat-flag-card { padding: 18px; }
+}

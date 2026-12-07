@@ -35,6 +35,7 @@ module.exports = function (eleventyConfig) {
     "industries",
     "privacy",
     "rfp",
+    "sa-team",
     "services",
     "success",
     "terms",
