@@ -338,6 +338,7 @@ def header_html(depth: int, minimal: bool = False) -> str:
               </div>
             </div>
           </li>
+          <li><a href="{rel(depth, '/sa-team/')}" class="nav-link">SA Team</a></li>
           <li><a href="{rel(depth, '/about/')}" class="nav-link">About</a></li>
           <li class="has-dropdown">
             <button class="nav-link nav-toggle" aria-expanded="false" aria-haspopup="true">Resources
@@ -379,6 +380,7 @@ def header_html(depth: int, minimal: bool = False) -> str:
         <div class="mm-panel">
           {industry_mobile_links(depth)}
         </div>
+        <a class="mm-link" href="{rel(depth, '/sa-team/')}">SA Team</a>
         <a class="mm-link" href="{rel(depth, '/about/')}">About</a>
         <button class="mm-link mm-accordion" aria-expanded="false">Resources <svg class="chev" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
         <div class="mm-panel">
@@ -436,6 +438,7 @@ def footer_html(depth: int) -> str:
           <h4>Company</h4>
           <ul class="footer-links">
             <li><a href="{rel(depth, '/about/')}">About</a></li>
+            <li><a href="{rel(depth, '/sa-team/')}">SA Team</a></li>
             <li><a href="{rel(depth, '/blog/')}">Blog</a></li>
             <li><a href="{rel(depth, '/case-studies/')}">Case Studies</a></li>
             <li><a href="{rel(depth, '/faq/')}">FAQ</a></li>
@@ -949,6 +952,192 @@ def comparison_page(slug, name, name_the, alt_desc, sa_desc, depth=2):
     return wrap_page(title, desc, depth, body, faq_schema(faqs))
 
 
+# --- South Africa Based Remote Teams (/sa-team/) ---
+def sa_flag_svg(uid: str, cls: str = "sa-flag", label: str = "Flag of South Africa") -> str:
+    """Inline South African flag (90x60 grid). uid keeps clip-path ids unique per page."""
+    return f"""<svg class="{cls}" viewBox="0 0 90 60" role="img" aria-label="{label}" xmlns="http://www.w3.org/2000/svg">
+  <defs><clipPath id="saTri-{uid}"><path d="M0,0 L45,30 L0,60 Z"/></clipPath></defs>
+  <rect width="90" height="30" fill="#E03C31"/>
+  <rect y="30" width="90" height="30" fill="#001489"/>
+  <path d="M0,0 L45,30 H90 M0,60 L45,30" fill="none" stroke="#FFFFFF" stroke-width="20"/>
+  <path d="M0,0 L45,30 L0,60 Z" fill="#000000" stroke="#FFB81C" stroke-width="20" clip-path="url(#saTri-{uid})"/>
+  <path d="M0,0 L45,30 H90 M0,60 L45,30" fill="none" stroke="#007749" stroke-width="12"/>
+</svg>"""
+
+
+def _initials(name: str) -> str:
+    parts = [p for p in name.split() if p]
+    return (parts[0][0] + (parts[-1][0] if len(parts) > 1 else "")).upper()
+
+
+def sa_team_page() -> str:
+    from html import escape
+    with open(ROOT / "sa_team.json", encoding="utf-8") as f:
+        data = json.load(f)
+    skills = data["skills"]
+    skill_label = {s["key"]: s["label"] for s in skills}
+    members = data["members"]
+    depth = 1
+
+    filter_btns = ['<button type="button" class="sat-filter is-active" data-filter="all" aria-pressed="true">All <span class="sat-filter-count">' + str(len(members)) + "</span></button>"]
+    for s in skills:
+        n = sum(1 for m in members if s["key"] in m.get("skills", []))
+        filter_btns.append(f'<button type="button" class="sat-filter" data-filter="{s["key"]}" aria-pressed="false">{escape(s["label"])} <span class="sat-filter-count">{n}</span></button>')
+
+    cards = []
+    for m in members:
+        name = escape(m["name"])
+        first = escape(m["name"].split()[0])
+        if m.get("photo"):
+            avatar = f'<img src="{escape(m["photo"])}" alt="{name}" width="104" height="104" loading="lazy" />'
+        else:
+            avatar = f'<span class="sat-initials" aria-hidden="true">{_initials(m["name"])}</span>'
+        chips = "".join(f'<li class="sat-chip sat-chip-{k}">{escape(skill_label.get(k, k))}</li>' for k in m.get("skills", []))
+        actions = []
+        if m.get("video"):
+            actions.append(f'<a class="btn btn-primary sat-btn" href="{escape(m["video"])}" target="_blank" rel="noopener noreferrer">Watch intro</a>')
+        if m.get("cv"):
+            actions.append(f'<a class="btn btn-outline-green sat-btn" href="{escape(m["cv"])}" target="_blank" rel="noopener noreferrer">View CV</a>')
+        if not actions:
+            actions.append(f'<a class="btn btn-primary sat-btn" href="{CONTACT_CTA}">Request an intro to {first}</a>')
+        cards.append(f"""<article class="sat-card reveal" data-skills="{' '.join(m.get('skills', []))}">
+      <div class="sat-card-stripe" aria-hidden="true"></div>
+      <div class="sat-avatar">{avatar}</div>
+      <h3 class="sat-name">{name}</h3>
+      <p class="sat-role">{escape(m.get("role", ""))}</p>
+      <p class="sat-loc">{sa_flag_svg("card-" + _initials(m["name"]).lower() + str(len(cards)), "sa-flag sa-flag-xs", "South Africa")}<span>South Africa based</span></p>
+      <ul class="sat-chips" aria-label="Skills">{chips}</ul>
+      <p class="sat-summary">{escape(m.get("summary", ""))}</p>
+      <div class="sat-actions">{''.join(actions)}</div>
+    </article>""")
+
+    why_items = [
+        ("chat", "First language English", "Clear, neutral accents that read as familiar to UK, EU and US buyers."),
+        ("clock", "Your working day", "GMT+2 covers the full UK and EU day and US East Coast mornings."),
+        ("money", "55 to 65 percent lower cost", "The same budget buys you more reps, more coverage and more pipeline."),
+    ]
+
+    body = f"""<main class="sat-page">
+<section class="page-hero section-green hero sat-hero">
+  <div class="hero-glow" aria-hidden="true"></div>
+  <div class="hero-dots" aria-hidden="true"></div>
+  <div class="container hero-inner page-hero-grid">
+    <div class="hero-copy reveal">
+      <span class="eyebrow-pill pill-on-green">SA Team</span>
+      <h1>South Africa Based Remote Teams</h1>
+      <p class="hero-subhead">Meet the South African SDRs and remote team members ready to join your sales team. Filter by skill to find the right fit for your market.</p>
+      <div class="hero-buttons">
+        <a href="#team" class="btn btn-primary">Meet the team</a>
+        <a href="{CONTACT_CTA}" class="btn btn-secondary">Book a call</a>
+      </div>
+    </div>
+    <div class="page-hero-visual reveal">
+      <div class="sat-flag-card">
+        {sa_flag_svg("hero", "sa-flag sa-flag-hero")}
+        <a class="sat-powered" href="https://southafricasdr.com/">
+          <span class="sat-powered-label">Powered by</span>
+          <img src="{LOGO_REV}" alt="SouthAfricaSDR.com" width="200" height="36" />
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="sa-stripe" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+
+<section class="section-cream section" id="team">
+  <div class="container">
+    {section_head("Meet the team", "Our South Africa based SDRs", "Every team member is vetted, trained to your playbook and works your hours.")}
+    <div class="sat-filters reveal" role="group" aria-label="Filter team by skill">
+      {''.join(filter_btns)}
+    </div>
+    <p class="sat-status" aria-live="polite" data-sat-status>Showing all {len(members)} team members</p>
+    <div class="sat-grid" data-sat-grid>
+      {''.join(cards)}
+    </div>
+    <div class="sat-empty" data-sat-empty hidden>
+      <h3>Team forming</h3>
+      <p>We are building a dedicated team for this skill right now. Book a call and we will match you with the right South African talent.</p>
+      <a href="{CONTACT_CTA}" class="btn btn-primary">Book a call</a>
+    </div>
+  </div>
+</section>
+
+<section class="section-cream section sat-why">
+  <div class="container">
+    {section_head("Why South Africa", "Why build your remote team in South Africa")}
+    {deliverable_grid(why_items)}
+    <p class="sat-why-link reveal"><a href="{rel(depth, '/why-south-africa/')}">Read the full case for South Africa &rarr;</a></p>
+  </div>
+</section>
+{page_closing(depth, "Ready to add a South Africa based SDR to your team?")}
+</main>
+<script>
+(function () {{
+  var grid = document.querySelector('[data-sat-grid]');
+  if (!grid) return;
+  var btns = Array.prototype.slice.call(document.querySelectorAll('.sat-filter'));
+  var cards = Array.prototype.slice.call(grid.querySelectorAll('.sat-card'));
+  var empty = document.querySelector('[data-sat-empty]');
+  var status = document.querySelector('[data-sat-status]');
+  var keys = btns.map(function (b) {{ return b.getAttribute('data-filter'); }});
+  function apply(key, push) {{
+    if (keys.indexOf(key) === -1) key = 'all';
+    var shown = 0, label = '';
+    btns.forEach(function (b) {{
+      var on = b.getAttribute('data-filter') === key;
+      b.classList.toggle('is-active', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      if (on) label = b.firstChild.textContent.trim();
+    }});
+    cards.forEach(function (c) {{
+      var match = key === 'all' || (' ' + c.getAttribute('data-skills') + ' ').indexOf(' ' + key + ' ') !== -1;
+      c.hidden = !match;
+      if (match) {{ shown++; c.classList.add('visible'); }}
+    }});
+    if (empty) empty.hidden = shown !== 0;
+    if (status) status.textContent = key === 'all' ? 'Showing all ' + cards.length + ' team members' : 'Showing ' + shown + ' of ' + cards.length + ' team members: ' + label;
+    if (push && history.replaceState) history.replaceState(null, '', key === 'all' ? location.pathname : '#' + key);
+  }}
+  btns.forEach(function (b) {{
+    b.addEventListener('click', function () {{ apply(b.getAttribute('data-filter'), true); }});
+  }});
+  var initial = location.hash.replace('#', '');
+  if (initial && keys.indexOf(initial) !== -1) apply(initial, false);
+  window.addEventListener('hashchange', function () {{
+    var k = location.hash.replace('#', '');
+    if (keys.indexOf(k) !== -1) apply(k, false);
+  }});
+}})();
+</script>"""
+
+    schema = json.dumps({
+        "@context": "https://schema.org",
+        "@type": "ItemList",
+        "name": "South Africa Based Remote Teams",
+        "itemListElement": [
+            {
+                "@type": "ListItem",
+                "position": i + 1,
+                "item": {
+                    "@type": "Person",
+                    "name": m["name"],
+                    "jobTitle": m.get("role", ""),
+                    "homeLocation": {"@type": "Country", "name": "South Africa"},
+                    "knowsAbout": [skill_label.get(k, k) for k in m.get("skills", [])],
+                    "worksFor": {"@type": "Organization", "name": "South Africa SDR", "url": "https://southafricasdr.com/"},
+                },
+            }
+            for i, m in enumerate(members)
+        ],
+    }, indent=2)
+
+    return wrap_page(
+        "South Africa Based Remote Teams | Meet Our SDRs | South Africa SDR",
+        "Meet our South Africa based SDRs and remote team members. Filter by skill: accounting and booking support, real estate and mortgage, insurance, SaaS and technology.",
+        depth, body, schema,
+    )
+
+
 def build_all():
     pages = []
 
@@ -1148,6 +1337,10 @@ def build_all():
 </main>"""
     write_page("about/index.html", wrap_page("About Us | South Africa SDR", "We build outsourced South African sales teams for companies in the US, UK and Australia.", 1, about_body))
     pages.append("about/index.html")
+
+    # SOUTH AFRICA BASED REMOTE TEAMS
+    write_page("sa-team/index.html", sa_team_page())
+    pages.append("sa-team/index.html")
 
     # CASE STUDIES HUB
     cases = [

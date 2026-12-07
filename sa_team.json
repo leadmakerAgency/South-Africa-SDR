@@ -1,0 +1,41 @@
+{
+  "_readme": "Source data for /sa-team/ (built by build_pages.py). Skills use the keys in 'skills'. Optional per-member fields: 'photo' (path under /images/team/), 'video' (YouTube/Loom URL), 'cv' (PDF or LinkedIn URL). Buttons only appear when the field is filled in. Members marked 'skills_placeholder': true still use placeholder skills; replace them and remove the flag.",
+  "skills": [
+    { "key": "accounting-booking", "label": "Accounting & Booking Support" },
+    { "key": "real-estate-mortgage", "label": "Real Estate & Mortgage" },
+    { "key": "insurance", "label": "Insurance" },
+    { "key": "saas-tech", "label": "SaaS & Technology SDRs" }
+  ],
+  "members": [
+    {
+      "name": "Rayssa Makabi",
+      "role": "Sales Development Representative",
+      "summary": "South Africa based SDR working your hours, trained to your playbook. Full profile coming soon.",
+      "skills": ["accounting-booking", "real-estate-mortgage"],
+      "skills_placeholder": true,
+      "photo": "",
+      "video": "",
+      "cv": ""
+    },
+    {
+      "name": "Seynabou Fall",
+      "role": "Sales Development Representative",
+      "summary": "South Africa based SDR working your hours, trained to your playbook. Full profile coming soon.",
+      "skills": ["insurance", "real-estate-mortgage"],
+      "skills_placeholder": true,
+      "photo": "",
+      "video": "",
+      "cv": ""
+    },
+    {
+      "name": "Bradley Potgieter",
+      "role": "Sales Development Representative",
+      "summary": "South Africa based SDR working your hours, trained to your playbook. Full profile coming soon.",
+      "skills": ["saas-tech", "insurance"],
+      "skills_placeholder": true,
+      "photo": "",
+      "video": "",
+      "cv": ""
+    }
+  ]
+}
