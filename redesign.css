@@ -586,3 +586,146 @@ select {
   .sat-grid { grid-template-columns: 1fr; }
   .sat-flag-card { padding: 18px; }
 }
+
+/* ---------- SA team profile pages (/sa-team/<slug>/) ---------- */
+.sap-hero { padding-bottom: 72px; }
+.sap-hero-inner {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  max-width: 760px;
+  margin: 0 auto;
+}
+.sap-back {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  color: rgba(250, 248, 242, 0.82);
+  text-decoration: none;
+  margin-bottom: 28px;
+  transition: color 0.2s ease;
+}
+.sap-back:hover { color: var(--sa-gold); }
+.sap-avatar { width: 152px; height: 152px; padding: 5px; margin-bottom: 22px; box-shadow: 0 18px 40px rgba(0, 0, 0, 0.25); }
+.sap-avatar .sat-initials { font-size: 46px; border-width: 4px; }
+.sap-name { color: var(--cream); margin-bottom: 8px; }
+.sap-headline { font-size: 18px; color: rgba(250, 248, 242, 0.86); margin-bottom: 18px; }
+.sap-meta {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin: 0 0 26px;
+  padding: 0;
+}
+.sap-meta li {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--cream);
+  background: rgba(250, 248, 242, 0.1);
+  border: 1px solid rgba(250, 248, 242, 0.2);
+  border-radius: var(--radius-pill);
+  padding: 7px 14px;
+}
+.sap-meta svg { width: 18px; height: 18px; flex-shrink: 0; }
+.sap-meta .sa-flag { width: 22px; height: auto; border-radius: 3px; }
+.sap-buttons { justify-content: center; }
+
+.sap-container { max-width: 880px; }
+.sap-card {
+  background: #FFFFFF;
+  border: 0.5px solid rgba(2, 64, 61, 0.1);
+  border-radius: var(--radius-card);
+  box-shadow: 0 8px 24px rgba(30, 38, 34, 0.05);
+  padding: 32px 36px;
+  margin-bottom: 24px;
+}
+.sap-card-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 22px;
+  margin-bottom: 18px;
+}
+.sap-card-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 119, 73, 0.1);
+  color: var(--sa-green);
+  flex-shrink: 0;
+}
+.sap-card-icon svg { width: 22px; height: 22px; }
+.sap-prose p { font-size: 16px; line-height: 1.7; color: rgba(30, 38, 34, 0.8); }
+.sap-prose p + p { margin-top: 12px; }
+
+.sap-video { position: relative; aspect-ratio: 16 / 9; border-radius: 14px; overflow: hidden; background: #012B28; }
+.sap-video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.sap-video-note { margin-top: 12px; font-size: 14px; color: rgba(30, 38, 34, 0.65); }
+
+.sap-skills { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; }
+.sap-skills li {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--green);
+  background: rgba(2, 64, 61, 0.05);
+  border: 1px solid rgba(2, 64, 61, 0.14);
+  border-radius: var(--radius-pill);
+  padding: 7px 14px;
+}
+
+.sap-timeline { list-style: none; margin: 0; padding: 0; }
+.sap-job { position: relative; padding: 0 0 26px 28px; border-left: 2px solid rgba(255, 184, 28, 0.6); }
+.sap-job:last-child { padding-bottom: 4px; border-left-color: transparent; }
+.sap-job::before {
+  content: "";
+  position: absolute;
+  left: -8px;
+  top: 4px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--sa-green);
+  border: 3px solid #FFFFFF;
+  box-shadow: 0 0 0 2px var(--sa-gold);
+}
+.sap-job-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 16px; }
+.sap-job-head h3 { font-size: 18px; margin: 0; }
+.sap-dates { font-size: 13.5px; font-weight: 600; color: rgba(30, 38, 34, 0.6); white-space: nowrap; }
+.sap-company { font-size: 14.5px; font-weight: 600; color: var(--sa-green); margin: 4px 0 10px; }
+.sap-points { margin: 0; padding-left: 18px; }
+.sap-points li { font-size: 15px; line-height: 1.6; color: rgba(30, 38, 34, 0.78); margin-bottom: 6px; }
+.sap-points li::marker { color: var(--sa-gold); }
+
+.sap-edu { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+.sap-edu li { display: flex; flex-direction: column; gap: 2px; }
+.sap-edu strong { color: var(--green); font-size: 16px; }
+.sap-edu span { font-size: 14.5px; color: rgba(30, 38, 34, 0.68); }
+.sap-langs { margin-top: 18px; padding-top: 16px; border-top: 1px solid rgba(2, 64, 61, 0.08); font-size: 15px; color: rgba(30, 38, 34, 0.78); }
+.sap-langs strong { color: var(--green); }
+
+.sap-back-bottom { text-align: center; margin-top: 12px; }
+.sap-back-bottom a { color: var(--green); font-weight: 600; text-decoration: underline; text-decoration-color: var(--sa-gold); text-underline-offset: 4px; }
+
+@media (max-width: 640px) {
+  .sap-back { align-self: center; }
+  .sap-avatar { width: 128px; height: 128px; }
+  .sap-avatar .sat-initials { font-size: 38px; }
+  .sap-card { padding: 24px 20px; }
+  .sap-card-title { font-size: 19px; }
+  .sap-job { padding-left: 22px; }
+  .sap-dates { white-space: normal; }
+}

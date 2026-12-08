@@ -1,41 +1,329 @@
 {
-  "_readme": "Source data for /sa-team/ (built by build_pages.py). Skills use the keys in 'skills'. Optional per-member fields: 'photo' (path under /images/team/), 'video' (YouTube/Loom URL), 'cv' (PDF or LinkedIn URL). Buttons only appear when the field is filled in. Members marked 'skills_placeholder': true still use placeholder skills; replace them and remove the flag.",
+  "_readme": "Source data for /sa-team/ and each profile page /sa-team/<slug>/ (built by build_pages.py). Skills use the keys in 'skills'. Optional per-member fields: 'photo' (path under /images/team/), 'video' (YouTube URL, embedded on the profile page), 'cv' (PDF or LinkedIn URL), 'location' (shown with the flag; leave empty to hide), 'languages', and 'profile' (summary, key_skills, experience, education). Members with a 'slug' and 'profile' get a profile page and a 'View profile' button on their card. Never put personal contact details (phone, email, home address, references) in this file: it is published. Members marked 'skills_placeholder': true still use placeholder filter skills; replace them and remove the flag.",
   "skills": [
-    { "key": "accounting-booking", "label": "Accounting & Booking Support" },
-    { "key": "real-estate-mortgage", "label": "Real Estate & Mortgage" },
-    { "key": "insurance", "label": "Insurance" },
-    { "key": "saas-tech", "label": "SaaS & Technology SDRs" }
+    {
+      "key": "accounting-booking",
+      "label": "Accounting & Booking Support"
+    },
+    {
+      "key": "real-estate-mortgage",
+      "label": "Real Estate & Mortgage"
+    },
+    {
+      "key": "insurance",
+      "label": "Insurance"
+    },
+    {
+      "key": "saas-tech",
+      "label": "SaaS & Technology SDRs"
+    }
   ],
   "members": [
     {
       "name": "Rayssa Makabi",
+      "slug": "rayssa-makabi",
       "role": "Sales Development Representative",
-      "summary": "South Africa based SDR working your hours, trained to your playbook. Full profile coming soon.",
-      "skills": ["accounting-booking", "real-estate-mortgage"],
+      "headline": "Bilingual B2B Sales & Business Development",
+      "location": "Johannesburg, South Africa",
+      "languages": [
+        "French (native)",
+        "English (fluent)"
+      ],
+      "summary": "Bilingual French and English B2B seller with full-cycle outbound experience across the US, UK and Europe.",
+      "skills": [
+        "accounting-booking",
+        "real-estate-mortgage"
+      ],
       "skills_placeholder": true,
       "photo": "",
       "video": "",
-      "cv": ""
+      "cv": "",
+      "profile": {
+        "summary": [
+          "Rayssa is a bilingual (native French, fluent English) sales and partner enablement professional who combines full-cycle B2B sales experience with hands-on technical implementation skills.",
+          "She has run outbound sales cycles from prospecting through to negotiation and close across the US, UK, France and other European markets, as well as Kenya, Tanzania and South Africa. She has also worked the technical side of client delivery: configuring partner portals, running scoping calls and building onboarding content for enterprise clients.",
+          "Rayssa is HubSpot certified (Sales Hub, Service Hub and Content Hub) and experienced with Salesforce, Jira, Confluence and Zendesk."
+        ],
+        "key_skills": [
+          "Bilingual Communication (French & English)",
+          "Full-Cycle B2B Sales",
+          "Outbound Prospecting",
+          "Lead Qualification & Appointment Setting",
+          "Relationship Building & Negotiation",
+          "Consultative, Client-First Selling",
+          "Technical Aptitude (Sales + IT)",
+          "Client Onboarding & Partner Enablement",
+          "HubSpot Certified (Sales, Service & Content Hub)",
+          "Salesforce Pipeline Management",
+          "Jira, Confluence & Zendesk"
+        ],
+        "experience": [
+          {
+            "title": "Business Development Manager",
+            "company": "Valian Systems, USA (part-time, remote)",
+            "dates": "August 2026 – Present",
+            "points": [
+              "Prospecting and business development for a billing and claims software platform."
+            ]
+          },
+          {
+            "title": "Partner Enablement / Implementation Manager",
+            "company": "Unifyr (formerly Zift Solutions), USA (contract, remote)",
+            "dates": "November 2024 – November 2025",
+            "points": [
+              "Managed end-to-end client onboarding: gathering requirements, mapping workflows, testing integrations and end-user training.",
+              "Built repeatable technical enablement content, hands-on exercises and programs that prepared partners to deliver successful customer projects.",
+              "Created partner marketing collateral, onboarding plans, guided tours and documentation.",
+              "Supported a partner network across France, Belgium, the Nordics and the UK."
+            ]
+          },
+          {
+            "title": "Business Development Manager",
+            "company": "Signal Pet AI, USA (remote)",
+            "dates": "January 2023 – November 2024",
+            "points": [
+              "Owned the full sales cycle, from prospecting and qualification through proposal, negotiation and close.",
+              "Won net new clients across priority industries with targeted growth plans by sector, account and opportunity.",
+              "Kept a high-quality Salesforce pipeline with strong forecasting discipline and deal hygiene.",
+              "Sold into the US, with additional outreach into Kenya, Tanzania and South Africa."
+            ]
+          },
+          {
+            "title": "Sales Development Representative",
+            "company": "Signal Pet AI, USA (remote)",
+            "dates": "September 2022 – February 2023",
+            "points": [
+              "Made a high volume of outbound calls every day, qualifying leads and generating opportunities across the US market.",
+              "Promoted to Account Executive after 6 months for consistently exceeding quarterly appointment-setting targets."
+            ]
+          },
+          {
+            "title": "French Account Executive",
+            "company": "Quantanite, South Africa (UK headquartered)",
+            "dates": "February 2022 – September 2022",
+            "points": [
+              "Secured new enterprise clients in live streaming (Ligue 1) and IoT connectivity.",
+              "Led the full business development lifecycle, from market research and lead generation to solution design, proposals and contract negotiation.",
+              "Sold to bars, hotels and restaurants across France."
+            ]
+          },
+          {
+            "title": "Customer Success Representative",
+            "company": "Zwilling J.A. Henckels, Johannesburg",
+            "dates": "December 2020 – February 2022",
+            "points": [
+              "Drove retention and strengthened client relationships across agency portfolios.",
+              "Spotted upsell and cross-sell opportunities and kept a clear pipeline with conversion tracking."
+            ]
+          }
+        ],
+        "education": [
+          {
+            "qualification": "Diploma, Business Management",
+            "institution": "University of Johannesburg",
+            "year": "2019"
+          },
+          {
+            "qualification": "Diploma, Information Technology",
+            "institution": "PC Training and Business College",
+            "year": "2013"
+          },
+          {
+            "qualification": "National Diploma",
+            "institution": "Supreme Educational College",
+            "year": "2011"
+          }
+        ]
+      }
     },
     {
       "name": "Seynabou Fall",
+      "slug": "seynabou-fall",
       "role": "Sales Development Representative",
-      "summary": "South Africa based SDR working your hours, trained to your playbook. Full profile coming soon.",
-      "skills": ["insurance", "real-estate-mortgage"],
+      "headline": "Client Relationship & Customer Success",
+      "location": "",
+      "languages": [
+        "English (fluent)",
+        "French (fluent)"
+      ],
+      "summary": "Bilingual English and French client relationship specialist with 7+ years in retention, account management and sales.",
+      "skills": [
+        "insurance",
+        "real-estate-mortgage"
+      ],
       "skills_placeholder": true,
       "photo": "",
       "video": "",
-      "cv": ""
+      "cv": "",
+      "profile": {
+        "summary": [
+          "Seynabou is a results-driven client relationship professional with over 7 years of experience in customer retention, account management, customer service, sales and marketing. She is fluent in English and French.",
+          "She has a proven ability to build strong client relationships, improve customer satisfaction and support business growth in multicultural environments, and is skilled at managing customer portfolios, resolving complex issues, coordinating cross-functional teams and delivering an excellent customer experience."
+        ],
+        "key_skills": [
+          "Client Relationship Management",
+          "Customer Success",
+          "Customer Retention",
+          "Account Management",
+          "Customer Experience",
+          "Customer Onboarding",
+          "Stakeholder Engagement",
+          "Complaint Resolution",
+          "Business Development",
+          "Sales Operations",
+          "Marketing Strategy",
+          "CRM & ERP Systems",
+          "Data Analysis & Reporting",
+          "Team Leadership",
+          "Process Improvement",
+          "Microsoft Office Suite"
+        ],
+        "experience": [
+          {
+            "title": "Client Relationship Associate",
+            "company": "Reliance Health (Senegal, Egypt & Nigeria)",
+            "dates": "January 2025 – Present",
+            "points": [
+              "Manages relationships with over 100 corporate client accounts, keeping satisfaction and engagement high.",
+              "Achieved and maintained a 95% client retention rate through proactive account management and customer success work.",
+              "Monitors client engagement and addresses concerns early to reduce churn.",
+              "Identifies account growth opportunities to increase customer lifetime value, and improved product recommendations to lift sales."
+            ]
+          },
+          {
+            "title": "Sales and Marketing Manager",
+            "company": "Groupe Afridev SAS, Senegal",
+            "dates": "June 2017 – March 2023",
+            "points": [
+              "Developed and executed commercial and marketing strategies aligned with business objectives.",
+              "Led commercial and marketing operations to support growth and market expansion.",
+              "Ran marketing campaigns to increase brand visibility and customer acquisition.",
+              "Managed client portfolios, coordinated sales activity and tracked performance metrics and market trends.",
+              "Worked with senior management to define business objectives and growth strategies."
+            ]
+          },
+          {
+            "title": "Customer Service Agent",
+            "company": "Dealers Solution, Senegal",
+            "dates": "June 2016 – December 2016",
+            "points": [
+              "Delivered customer support across multiple channels and resolved enquiries efficiently.",
+              "Helped implement customer satisfaction and loyalty initiatives.",
+              "Kept accurate customer records and followed up on service requests."
+            ]
+          }
+        ],
+        "education": [
+          {
+            "qualification": "MBA, Financial Engineering",
+            "institution": "Institut Supérieur de Management (ISM)",
+            "year": "2018"
+          },
+          {
+            "qualification": "Bachelor's Degree, Business Administration",
+            "institution": "Institut Supérieur de Management (ISM)",
+            "year": "2016"
+          },
+          {
+            "qualification": "General Education Diploma (GED)",
+            "institution": "North Hennepin Community College, Minneapolis, USA",
+            "year": "2012"
+          }
+        ]
+      }
     },
     {
       "name": "Bradley Potgieter",
+      "slug": "bradley-potgieter",
       "role": "Sales Development Representative",
-      "summary": "South Africa based SDR working your hours, trained to your playbook. Full profile coming soon.",
-      "skills": ["saas-tech", "insurance"],
+      "headline": "Sales & Business Development",
+      "location": "Johannesburg, South Africa",
+      "languages": [
+        "English (advanced)",
+        "Afrikaans (basic)"
+      ],
+      "summary": "B2B business development rep with SaaS, FinTech and insurance sales experience, advanced in HubSpot and Salesforce.",
+      "skills": [
+        "saas-tech",
+        "insurance"
+      ],
       "skills_placeholder": true,
       "photo": "",
       "video": "",
-      "cv": ""
+      "cv": "",
+      "profile": {
+        "summary": [
+          "Bradley is a results-driven sales and business development professional with experience across B2B sales, FinTech, customer acquisition, account retention and international outbound prospecting.",
+          "He is skilled at identifying decision-makers, researching business opportunities, engaging prospects through multichannel outreach and converting qualified leads into sales opportunities. He is advanced in HubSpot CRM, Salesforce and pipeline management, with hands-on experience in lead qualification, prospecting sequences, objection handling and appointment setting.",
+          "Commercially minded, persuasive and adaptable, Bradley navigates gatekeepers well, understands business needs and communicates tailored solutions that drive revenue and long-term client relationships."
+        ],
+        "key_skills": [
+          "B2B Sales & Business Development",
+          "Outbound Prospecting & Lead Generation",
+          "HubSpot & Salesforce CRM (Advanced)",
+          "Lead Qualification & Appointment Setting",
+          "Business Research & Lead Intelligence",
+          "Gatekeeper Navigation",
+          "Customer Acquisition & Retention",
+          "Customer Service Excellence",
+          "Problem-Solving & Troubleshooting",
+          "Target-Driven Performance & KPI Management",
+          "Microsoft Excel, SQL & Syspro ERP"
+        ],
+        "experience": [
+          {
+            "title": "Business Development Representative",
+            "company": "CoSauce (BPO), Sandton",
+            "dates": "January 2025 – Present",
+            "points": [
+              "Drives B2B business development through multichannel outbound prospecting, re-engaging lapsed, lookalike and churned accounts via LinkedIn, email, WhatsApp, SMS and calls.",
+              "Researches prospects and accounts in HubSpot and LinkedIn to identify decision-makers, account history, tiers and opportunities.",
+              "Positions recruitment, background screening and identity verification solutions around cost, operational efficiency and hiring quality.",
+              "Uses advanced HubSpot features to manage pipelines, track engagement, build automated sequences and keep CRM records accurate.",
+              "Navigates gatekeepers and handles objections to book qualified 20-minute meetings for Account Executives."
+            ]
+          },
+          {
+            "title": "Retention, Acquisition & Customer Service Agent",
+            "company": "CoSauce (BPO), Sandton",
+            "dates": "",
+            "points": [
+              "Managed high-value B2B customer retention by analysing cancellation requests, resolving service issues and rescuing at-risk accounts.",
+              "Converted hot leads in Salesforce, closing payment solution and card machine contracts.",
+              "Revived declining merchant accounts by monitoring low transaction activity and fixing technical or provider issues.",
+              "Consistently surpassed KPIs for sales conversion, acquisition and retention in a fast-paced BPO environment."
+            ]
+          },
+          {
+            "title": "Junior Supervisor",
+            "company": "Norman Goodfellow, Sandton",
+            "dates": "2024",
+            "points": [
+              "Hit weekly and monthly revenue targets through personalised client recommendations, relationship building and weekly tasting events.",
+              "Managed the B2B corporate order pipeline, verifying restaurant accounts before authorising stock release and invoicing.",
+              "Used Syspro ERP, SQL and Excel daily for inventory, stock data, cash-up summaries and team performance tracking."
+            ]
+          },
+          {
+            "title": "Sales Consultant",
+            "company": "Gro Direct (The Unlimited), Braamfontein",
+            "dates": "1 year",
+            "points": [
+              "Exceeded daily and monthly sales targets selling direct-to-consumer insurance products.",
+              "Onboarded new clients and handled customer service, including new account activations.",
+              "Pre-qualified incoming enquiries and routed complex opportunities to the right sales teams.",
+              "Followed strict regulatory compliance when capturing customer data and sales documentation."
+            ]
+          }
+        ],
+        "education": [
+          {
+            "qualification": "Matric (Bachelor Pass)",
+            "institution": "Florida Park High School",
+            "year": ""
+          }
+        ]
+      }
     }
   ]
 }

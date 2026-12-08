@@ -3,6 +3,7 @@
 
 import os
 import json
+import re
 from pathlib import Path
 
 ROOT = Path(__file__).parent
@@ -994,9 +995,11 @@ def sa_team_page() -> str:
             avatar = f'<span class="sat-initials" aria-hidden="true">{_initials(m["name"])}</span>'
         chips = "".join(f'<li class="sat-chip sat-chip-{k}">{escape(skill_label.get(k, k))}</li>' for k in m.get("skills", []))
         actions = []
-        if m.get("video"):
+        if _has_profile(m):
+            actions.append(f'<a class="btn btn-primary sat-btn" href="{rel(depth, "/sa-team/" + m["slug"] + "/")}" aria-label="View {name}&#39;s profile">View profile</a>')
+        elif m.get("video"):
             actions.append(f'<a class="btn btn-primary sat-btn" href="{escape(m["video"])}" target="_blank" rel="noopener noreferrer">Watch intro</a>')
-        if m.get("cv"):
+        if m.get("cv") and not _has_profile(m):
             actions.append(f'<a class="btn btn-outline-green sat-btn" href="{escape(m["cv"])}" target="_blank" rel="noopener noreferrer">View CV</a>')
         if not actions:
             actions.append(f'<a class="btn btn-primary sat-btn" href="{CONTACT_CTA}">Request an intro to {first}</a>')
@@ -1119,14 +1122,7 @@ def sa_team_page() -> str:
             {
                 "@type": "ListItem",
                 "position": i + 1,
-                "item": {
-                    "@type": "Person",
-                    "name": m["name"],
-                    "jobTitle": m.get("role", ""),
-                    "homeLocation": {"@type": "Country", "name": "South Africa"},
-                    "knowsAbout": [skill_label.get(k, k) for k in m.get("skills", [])],
-                    "worksFor": {"@type": "Organization", "name": "South Africa SDR", "url": "https://southafricasdr.com/"},
-                },
+                "item": _person_schema(m, skill_label),
             }
             for i, m in enumerate(members)
         ],
@@ -1137,6 +1133,137 @@ def sa_team_page() -> str:
         "Meet our South Africa based SDRs and remote team members. Filter by skill: accounting and booking support, real estate and mortgage, insurance, SaaS and technology.",
         depth, body, schema,
     )
+
+
+def _has_profile(m: dict) -> bool:
+    return bool(m.get("slug") and m.get("profile"))
+
+
+def _person_schema(m: dict, skill_label: dict) -> dict:
+    person = {"@type": "Person", "name": m["name"], "jobTitle": m.get("role", "")}
+    loc = m.get("location")
+    if loc is None:
+        person["homeLocation"] = {"@type": "Country", "name": "South Africa"}
+    elif loc:
+        person["homeLocation"] = {"@type": "Place", "name": loc}
+    person["knowsAbout"] = [skill_label.get(k, k) for k in m.get("skills", [])]
+    if m.get("languages"):
+        person["knowsLanguage"] = [lang.split(" (")[0] for lang in m["languages"]]
+    person["worksFor"] = {"@type": "Organization", "name": "South Africa SDR", "url": "https://southafricasdr.com/"}
+    if _has_profile(m):
+        person["url"] = f"https://southafricasdr.com/sa-team/{m['slug']}/"
+    return person
+
+
+def _youtube_id(url: str) -> str:
+    match = re.search(r"(?:youtu\.be/|youtube(?:-nocookie)?\.com/(?:watch\?(?:.*&)?v=|embed/|shorts/|live/))([A-Za-z0-9_-]{11})", url or "")
+    return match.group(1) if match else ""
+
+
+SAP_ICONS = {
+    "user": '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="8" r="4" stroke="currentColor" stroke-width="1.8"/><path d="M4 20c0-3.9 3.6-6 8-6s8 2.1 8 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>',
+    "skills": '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4l-5.2 2.7 1-5.8L3.5 9.2l5.9-.9L12 3Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>',
+    "briefcase": '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2" stroke="currentColor" stroke-width="1.8"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M3 12h18" stroke="currentColor" stroke-width="1.8"/></svg>',
+    "education": '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5L2 9Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M6 11v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5" stroke="currentColor" stroke-width="1.8"/></svg>',
+    "play": '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/><path d="M10 8.5v7l5.5-3.5L10 8.5Z" fill="currentColor"/></svg>',
+    "globe": '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/><path d="M3 12h18M12 3c2.5 2.8 4 6.2 4 9s-1.5 6.2-4 9M12 3c-2.5 2.8-4 6.2-4 9s1.5 6.2 4 9" stroke="currentColor" stroke-width="1.8"/></svg>',
+}
+
+
+def sa_team_profile_page(m: dict, skill_label: dict) -> str:
+    """Single team member page at /sa-team/<slug>/, built from sa_team.json."""
+    from html import escape
+    depth = 2
+    prof = m["profile"]
+    name = escape(m["name"])
+    first = escape(m["name"].split()[0])
+    headline = escape(m.get("headline") or m.get("role", ""))
+
+    if m.get("photo"):
+        avatar = f'<img src="{escape(m["photo"])}" alt="{name}" width="140" height="140" />'
+    else:
+        avatar = f'<span class="sat-initials" aria-hidden="true">{_initials(m["name"])}</span>'
+
+    meta = []
+    if m.get("location"):
+        meta.append(f'<li>{sa_flag_svg("profile", "sa-flag sa-flag-xs", "South Africa")}<span>{escape(m["location"])}</span></li>' if "South Africa" in m["location"]
+                    else f'<li>{SAP_ICONS["globe"]}<span>{escape(m["location"])}</span></li>')
+    if m.get("languages"):
+        meta.append(f'<li>{SAP_ICONS["globe"]}<span>{escape(" · ".join(m["languages"]))}</span></li>')
+    meta_html = f'<ul class="sap-meta">{"".join(meta)}</ul>' if meta else ""
+
+    def card(icon: str, title: str, inner: str, extra_cls: str = "") -> str:
+        return f"""<article class="sap-card reveal{(' ' + extra_cls) if extra_cls else ''}">
+      <h2 class="sap-card-title"><span class="sap-card-icon">{SAP_ICONS[icon]}</span>{title}</h2>
+      {inner}
+    </article>"""
+
+    sections = []
+    yt = _youtube_id(m.get("video", ""))
+    if yt:
+        sections.append(card("play", "Get to know me", f"""<div class="sap-video">
+        <iframe src="https://www.youtube-nocookie.com/embed/{yt}" title="Get to know {name}" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+      </div>
+      <p class="sap-video-note">A short introduction to {first}'s background and areas of expertise.</p>""", "sap-card-video"))
+    elif m.get("video"):
+        sections.append(card("play", "Get to know me", f'<p><a class="btn btn-primary sat-btn" href="{escape(m["video"])}" target="_blank" rel="noopener noreferrer">Watch {first}&#39;s intro</a></p>', "sap-card-video"))
+
+    summary = "".join(f"<p>{escape(p)}</p>" for p in prof.get("summary", []))
+    sections.append(card("user", "Professional summary", f'<div class="sap-prose">{summary}</div>'))
+
+    if prof.get("key_skills"):
+        skills_html = "".join(f"<li>{escape(s)}</li>" for s in prof["key_skills"])
+        sections.append(card("skills", "Key skills", f'<ul class="sap-skills">{skills_html}</ul>'))
+
+    if prof.get("experience"):
+        jobs = []
+        for job in prof["experience"]:
+            dates = f'<span class="sap-dates">{escape(job["dates"])}</span>' if job.get("dates") else ""
+            points = "".join(f"<li>{escape(p)}</li>" for p in job.get("points", []))
+            jobs.append(f"""<li class="sap-job">
+          <div class="sap-job-head"><h3>{escape(job["title"])}</h3>{dates}</div>
+          <p class="sap-company">{escape(job.get("company", ""))}</p>
+          {f'<ul class="sap-points">{points}</ul>' if points else ''}
+        </li>""")
+        sections.append(card("briefcase", "Professional experience", f'<ol class="sap-timeline">{"".join(jobs)}</ol>'))
+
+    edu_items = "".join(
+        f'<li><strong>{escape(e["qualification"])}</strong><span>{escape(e["institution"])}{(" · " + escape(e["year"])) if e.get("year") else ""}</span></li>'
+        for e in prof.get("education", [])
+    )
+    langs = f'<p class="sap-langs"><strong>Languages:</strong> {escape(", ".join(m["languages"]))}</p>' if m.get("languages") else ""
+    if edu_items or langs:
+        sections.append(card("education", "Education &amp; languages", (f'<ul class="sap-edu">{edu_items}</ul>' if edu_items else "") + langs))
+
+    body = f"""<main class="sat-page sap-page">
+<section class="page-hero section-green hero sap-hero">
+  <div class="hero-glow" aria-hidden="true"></div>
+  <div class="hero-dots" aria-hidden="true"></div>
+  <div class="container sap-hero-inner reveal">
+    <a class="sap-back" href="{rel(depth, '/sa-team/')}"><span aria-hidden="true">&larr;</span> Back to the team</a>
+    <div class="sat-avatar sap-avatar">{avatar}</div>
+    <h1 class="sap-name">{name}</h1>
+    <p class="sap-headline">{headline}</p>
+    {meta_html}
+    <div class="hero-buttons sap-buttons">
+      <a href="{CONTACT_CTA}" class="btn btn-primary">Request an intro to {first}</a>
+    </div>
+  </div>
+</section>
+<div class="sa-stripe" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+
+<section class="section-cream section sap-body">
+  <div class="container sap-container">
+    {''.join(sections)}
+    <p class="sap-back-bottom reveal"><a href="{rel(depth, '/sa-team/')}"><span aria-hidden="true">&larr;</span> Back to all team members</a></p>
+  </div>
+</section>
+{page_closing(depth, f"Want {first} on your sales team?")}
+</main>"""
+
+    schema = json.dumps({"@context": "https://schema.org", **_person_schema(m, skill_label)}, indent=2, ensure_ascii=False)
+    title = f"{m['name']} | {m.get('headline') or m.get('role', '')} | South Africa SDR"
+    return wrap_page(escape(title), escape(m.get("summary", "")), depth, body, schema)
 
 
 def build_all():
@@ -1342,6 +1469,14 @@ def build_all():
     # SOUTH AFRICA BASED REMOTE TEAMS
     write_page("sa-team/index.html", sa_team_page())
     pages.append("sa-team/index.html")
+    with open(ROOT / "sa_team.json", encoding="utf-8") as f:
+        team_data = json.load(f)
+    team_skill_label = {s["key"]: s["label"] for s in team_data["skills"]}
+    for member in team_data["members"]:
+        if _has_profile(member):
+            path = f"sa-team/{member['slug']}/index.html"
+            write_page(path, sa_team_profile_page(member, team_skill_label))
+            pages.append(path)
 
     # CASE STUDIES HUB
     cases = [
