@@ -550,6 +550,8 @@ select {
 .sat-name { font-size: 21px; margin-bottom: 4px; }
 .sat-role { font-size: 14.5px; color: rgba(30, 38, 34, 0.7); margin-bottom: 10px; }
 .sat-loc { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; color: var(--sa-green); margin-bottom: 16px; }
+.sat-loc-icon { display: inline-flex; width: 16px; height: 16px; }
+.sat-loc-icon svg { width: 16px; height: 16px; }
 .sat-chips { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin: 0 0 16px; padding: 0; }
 .sat-chip { font-size: 12.5px; font-weight: 600; padding: 5px 12px; border-radius: var(--radius-pill); border: 1px solid; }
 .sat-chip-accounting-booking { color: #005A37; background: rgba(0, 119, 73, 0.08); border-color: rgba(0, 119, 73, 0.3); }

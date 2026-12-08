@@ -1007,7 +1007,7 @@ def sa_team_page() -> str:
       <div class="sat-avatar">{avatar}</div>
       <h3 class="sat-name">{name}</h3>
       <p class="sat-role">{escape(m.get("role", ""))}</p>
-      <p class="sat-loc">{sa_flag_svg("card-" + _initials(m["name"]).lower() + str(len(cards)), "sa-flag sa-flag-xs", "South Africa")}<span>South Africa based</span></p>
+      <p class="sat-loc">{_card_location(m, "card-" + _initials(m["name"]).lower() + str(len(cards)))}</p>
       <ul class="sat-chips" aria-label="Skills">{chips}</ul>
       <p class="sat-summary">{escape(m.get("summary", ""))}</p>
       <div class="sat-actions">{''.join(actions)}</div>
@@ -1139,6 +1139,19 @@ def _has_profile(m: dict) -> bool:
     return bool(m.get("slug") and m.get("profile"))
 
 
+def _is_south_africa(m: dict) -> bool:
+    loc = m.get("location")
+    return not loc or "South Africa" in loc
+
+
+def _card_location(m: dict, uid: str) -> str:
+    """Card location line: SA flag + 'South Africa based', or a pin + the member's location elsewhere."""
+    from html import escape
+    if _is_south_africa(m):
+        return f'{sa_flag_svg(uid, "sa-flag sa-flag-xs", "South Africa")}<span>South Africa based</span>'
+    return f'<span class="sat-loc-icon">{SAP_ICONS["pin"]}</span><span>{escape(m["location"])}</span>'
+
+
 def _person_schema(m: dict, skill_label: dict) -> dict:
     person = {"@type": "Person", "name": m["name"], "jobTitle": m.get("role", "")}
     loc = m.get("location")
@@ -1167,6 +1180,7 @@ SAP_ICONS = {
     "education": '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5L2 9Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M6 11v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5" stroke="currentColor" stroke-width="1.8"/></svg>',
     "play": '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/><path d="M10 8.5v7l5.5-3.5L10 8.5Z" fill="currentColor"/></svg>',
     "globe": '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/><path d="M3 12h18M12 3c2.5 2.8 4 6.2 4 9s-1.5 6.2-4 9M12 3c-2.5 2.8-4 6.2-4 9s1.5 6.2 4 9" stroke="currentColor" stroke-width="1.8"/></svg>',
+    "pin": '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="9.5" r="2.5" stroke="currentColor" stroke-width="1.8"/></svg>',
 }
 
 
@@ -1187,7 +1201,7 @@ def sa_team_profile_page(m: dict, skill_label: dict) -> str:
     meta = []
     if m.get("location"):
         meta.append(f'<li>{sa_flag_svg("profile", "sa-flag sa-flag-xs", "South Africa")}<span>{escape(m["location"])}</span></li>' if "South Africa" in m["location"]
-                    else f'<li>{SAP_ICONS["globe"]}<span>{escape(m["location"])}</span></li>')
+                    else f'<li>{SAP_ICONS["pin"]}<span>{escape(m["location"])}</span></li>')
     if m.get("languages"):
         meta.append(f'<li>{SAP_ICONS["globe"]}<span>{escape(" · ".join(m["languages"]))}</span></li>')
     meta_html = f'<ul class="sap-meta">{"".join(meta)}</ul>' if meta else ""
