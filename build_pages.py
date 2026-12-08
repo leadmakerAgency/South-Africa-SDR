@@ -993,7 +993,6 @@ def sa_team_page() -> str:
             avatar = f'<img src="{escape(m["photo"])}" alt="{name}" width="104" height="104" loading="lazy" />'
         else:
             avatar = f'<span class="sat-initials" aria-hidden="true">{_initials(m["name"])}</span>'
-        chips = "".join(f'<li class="sat-chip sat-chip-{k}">{escape(skill_label.get(k, k))}</li>' for k in m.get("skills", []))
         actions = []
         if _has_profile(m):
             actions.append(f'<a class="btn btn-primary sat-btn" href="{rel(depth, "/sa-team/" + m["slug"] + "/")}" aria-label="View {name}&#39;s profile">View profile</a>')
@@ -1008,7 +1007,6 @@ def sa_team_page() -> str:
       <h3 class="sat-name">{name}</h3>
       <p class="sat-role">{escape(m.get("role", ""))}</p>
       <p class="sat-loc">{_card_location(m, "card-" + _initials(m["name"]).lower() + str(len(cards)))}</p>
-      <ul class="sat-chips" aria-label="Skills">{chips}</ul>
       <p class="sat-summary">{escape(m.get("summary", ""))}</p>
       <div class="sat-actions">{''.join(actions)}</div>
     </article>""")
