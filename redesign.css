@@ -466,37 +466,40 @@ select {
 .sa-stripe span:nth-child(6) { background: #001489; }
 
 /* Filters */
-.sat-filters { display: flex; flex-wrap: wrap; justify-content: flex-start; gap: 10px; margin: 8px 0 14px; }
-.sat-filter {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
+.sat-filters { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin: 8px 0 14px; }
+.sat-filter-label { font-size: 14.5px; font-weight: 600; color: var(--green); }
+.sat-select-wrap { position: relative; display: inline-block; width: 100%; max-width: 340px; }
+.sat-select-wrap::after {
+  content: "";
+  position: absolute;
+  right: 20px;
+  top: 50%;
+  width: 8px;
+  height: 8px;
+  border-right: 2px solid var(--green);
+  border-bottom: 2px solid var(--green);
+  transform: translateY(-70%) rotate(45deg);
+  pointer-events: none;
+}
+.sat-select {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
   font-family: inherit;
-  font-size: 14.5px;
+  font-size: 15px;
   font-weight: 600;
-  padding: 10px 18px;
+  line-height: 1.3;
+  padding: 12px 48px 12px 20px;
   border-radius: var(--radius-pill);
   border: 1px solid rgba(2, 64, 61, 0.18);
   background: #FFFFFF;
   color: var(--green);
   cursor: pointer;
-  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+  box-shadow: 0 4px 14px rgba(30, 38, 34, 0.04);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
-.sat-filter:hover { border-color: var(--sa-green); transform: translateY(-1px); }
-.sat-filter:focus-visible { outline: 3px solid var(--sa-gold); outline-offset: 2px; }
-.sat-filter.is-active { background: var(--sa-green); border-color: var(--sa-green); color: #FFFFFF; box-shadow: 0 8px 20px rgba(0, 119, 73, 0.25); }
-.sat-filter-count {
-  min-width: 22px;
-  height: 22px;
-  padding: 0 6px;
-  border-radius: var(--radius-pill);
-  background: rgba(2, 64, 61, 0.08);
-  font-size: 12px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-}
-.sat-filter.is-active .sat-filter-count { background: var(--sa-gold); color: var(--sa-black); }
+.sat-select:hover { border-color: var(--sa-green); }
+.sat-select:focus-visible { outline: 3px solid var(--sa-gold); outline-offset: 2px; border-color: var(--sa-green); }
 .sat-status { text-align: left; font-size: 14px; color: rgba(30, 38, 34, 0.6); margin-bottom: 32px; }
 
 /* Cards */

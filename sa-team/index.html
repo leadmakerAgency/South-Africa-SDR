@@ -2317,8 +2317,13 @@ a.footer-contact-item:hover { color: var(--gold); }
       <h2>Our South Africa based SDRs</h2>
       <p class="section-sub">Every team member is vetted, trained to your playbook and works your hours.</p>
     </div>
-    <div class="sat-filters reveal" role="group" aria-label="Filter team by skill">
-      <button type="button" class="sat-filter is-active" data-filter="all" aria-pressed="true">All <span class="sat-filter-count">3</span></button><button type="button" class="sat-filter" data-filter="accounting-booking" aria-pressed="false">Accounting &amp; Booking Support <span class="sat-filter-count">1</span></button><button type="button" class="sat-filter" data-filter="real-estate-mortgage" aria-pressed="false">Real Estate &amp; Mortgage <span class="sat-filter-count">2</span></button><button type="button" class="sat-filter" data-filter="insurance" aria-pressed="false">Insurance <span class="sat-filter-count">2</span></button><button type="button" class="sat-filter" data-filter="saas-tech" aria-pressed="false">SaaS &amp; Technology SDRs <span class="sat-filter-count">1</span></button>
+    <div class="sat-filters reveal">
+      <label class="sat-filter-label" for="sat-filter-select">Filter by skill</label>
+      <div class="sat-select-wrap">
+        <select id="sat-filter-select" class="sat-select" data-sat-filter autocomplete="off">
+          <option value="all" data-label="All skills" selected>All skills (3)</option><option value="accounting-booking" data-label="Accounting &amp; Booking Support">Accounting &amp; Booking Support (1)</option><option value="real-estate-mortgage" data-label="Real Estate &amp; Mortgage">Real Estate &amp; Mortgage (2)</option><option value="insurance" data-label="Insurance">Insurance (2)</option><option value="saas-tech" data-label="SaaS &amp; Technology SDRs">SaaS &amp; Technology SDRs (1)</option>
+        </select>
+      </div>
     </div>
     <p class="sat-status" aria-live="polite" data-sat-status>Showing all 3 team members</p>
     <div class="sat-grid" data-sat-grid>
@@ -2428,20 +2433,18 @@ a.footer-contact-item:hover { color: var(--gold); }
 (function () {
   var grid = document.querySelector('[data-sat-grid]');
   if (!grid) return;
-  var btns = Array.prototype.slice.call(document.querySelectorAll('.sat-filter'));
+  var select = document.querySelector('[data-sat-filter]');
+  if (!select) return;
+  var opts = Array.prototype.slice.call(select.options);
   var cards = Array.prototype.slice.call(grid.querySelectorAll('.sat-card'));
   var empty = document.querySelector('[data-sat-empty]');
   var status = document.querySelector('[data-sat-status]');
-  var keys = btns.map(function (b) { return b.getAttribute('data-filter'); });
+  var keys = opts.map(function (o) { return o.value; });
   function apply(key, push) {
     if (keys.indexOf(key) === -1) key = 'all';
-    var shown = 0, label = '';
-    btns.forEach(function (b) {
-      var on = b.getAttribute('data-filter') === key;
-      b.classList.toggle('is-active', on);
-      b.setAttribute('aria-pressed', on ? 'true' : 'false');
-      if (on) label = b.firstChild.textContent.trim();
-    });
+    var shown = 0;
+    select.value = key;
+    var label = select.options[select.selectedIndex].getAttribute('data-label') || '';
     cards.forEach(function (c) {
       var match = key === 'all' || (' ' + c.getAttribute('data-skills') + ' ').indexOf(' ' + key + ' ') !== -1;
       c.hidden = !match;
@@ -2451,11 +2454,10 @@ a.footer-contact-item:hover { color: var(--gold); }
     if (status) status.textContent = key === 'all' ? 'Showing all ' + cards.length + ' team members' : 'Showing ' + shown + ' of ' + cards.length + ' team members: ' + label;
     if (push && history.replaceState) history.replaceState(null, '', key === 'all' ? location.pathname : '#' + key);
   }
-  btns.forEach(function (b) {
-    b.addEventListener('click', function () { apply(b.getAttribute('data-filter'), true); });
-  });
+  select.addEventListener('change', function () { apply(select.value, true); });
   var initial = location.hash.replace('#', '');
   if (initial && keys.indexOf(initial) !== -1) apply(initial, false);
+  else if (select.value !== 'all') select.value = 'all';
   window.addEventListener('hashchange', function () {
     var k = location.hash.replace('#', '');
     if (keys.indexOf(k) !== -1) apply(k, false);

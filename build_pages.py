@@ -979,10 +979,10 @@ def sa_team_page() -> str:
     members = data["members"]
     depth = 1
 
-    filter_btns = ['<button type="button" class="sat-filter is-active" data-filter="all" aria-pressed="true">All <span class="sat-filter-count">' + str(len(members)) + "</span></button>"]
+    filter_opts = [f'<option value="all" data-label="All skills" selected>All skills ({len(members)})</option>']
     for s in skills:
         n = sum(1 for m in members if s["key"] in m.get("skills", []))
-        filter_btns.append(f'<button type="button" class="sat-filter" data-filter="{s["key"]}" aria-pressed="false">{escape(s["label"])} <span class="sat-filter-count">{n}</span></button>')
+        filter_opts.append(f'<option value="{s["key"]}" data-label="{escape(s["label"])}">{escape(s["label"])} ({n})</option>')
 
     cards = []
     for m in members:
@@ -1046,8 +1046,13 @@ def sa_team_page() -> str:
 <section class="section-cream section" id="team">
   <div class="container">
     {section_head("Meet the team", "Our South Africa based SDRs", "Every team member is vetted, trained to your playbook and works your hours.")}
-    <div class="sat-filters reveal" role="group" aria-label="Filter team by skill">
-      {''.join(filter_btns)}
+    <div class="sat-filters reveal">
+      <label class="sat-filter-label" for="sat-filter-select">Filter by skill</label>
+      <div class="sat-select-wrap">
+        <select id="sat-filter-select" class="sat-select" data-sat-filter autocomplete="off">
+          {''.join(filter_opts)}
+        </select>
+      </div>
     </div>
     <p class="sat-status" aria-live="polite" data-sat-status>Showing all {len(members)} team members</p>
     <div class="sat-grid" data-sat-grid>
@@ -1074,20 +1079,18 @@ def sa_team_page() -> str:
 (function () {{
   var grid = document.querySelector('[data-sat-grid]');
   if (!grid) return;
-  var btns = Array.prototype.slice.call(document.querySelectorAll('.sat-filter'));
+  var select = document.querySelector('[data-sat-filter]');
+  if (!select) return;
+  var opts = Array.prototype.slice.call(select.options);
   var cards = Array.prototype.slice.call(grid.querySelectorAll('.sat-card'));
   var empty = document.querySelector('[data-sat-empty]');
   var status = document.querySelector('[data-sat-status]');
-  var keys = btns.map(function (b) {{ return b.getAttribute('data-filter'); }});
+  var keys = opts.map(function (o) {{ return o.value; }});
   function apply(key, push) {{
     if (keys.indexOf(key) === -1) key = 'all';
-    var shown = 0, label = '';
-    btns.forEach(function (b) {{
-      var on = b.getAttribute('data-filter') === key;
-      b.classList.toggle('is-active', on);
-      b.setAttribute('aria-pressed', on ? 'true' : 'false');
-      if (on) label = b.firstChild.textContent.trim();
-    }});
+    var shown = 0;
+    select.value = key;
+    var label = select.options[select.selectedIndex].getAttribute('data-label') || '';
     cards.forEach(function (c) {{
       var match = key === 'all' || (' ' + c.getAttribute('data-skills') + ' ').indexOf(' ' + key + ' ') !== -1;
       c.hidden = !match;
@@ -1097,11 +1100,10 @@ def sa_team_page() -> str:
     if (status) status.textContent = key === 'all' ? 'Showing all ' + cards.length + ' team members' : 'Showing ' + shown + ' of ' + cards.length + ' team members: ' + label;
     if (push && history.replaceState) history.replaceState(null, '', key === 'all' ? location.pathname : '#' + key);
   }}
-  btns.forEach(function (b) {{
-    b.addEventListener('click', function () {{ apply(b.getAttribute('data-filter'), true); }});
-  }});
+  select.addEventListener('change', function () {{ apply(select.value, true); }});
   var initial = location.hash.replace('#', '');
   if (initial && keys.indexOf(initial) !== -1) apply(initial, false);
+  else if (select.value !== 'all') select.value = 'all';
   window.addEventListener('hashchange', function () {{
     var k = location.hash.replace('#', '');
     if (keys.indexOf(k) !== -1) apply(k, false);
