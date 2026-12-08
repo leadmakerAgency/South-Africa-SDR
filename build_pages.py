@@ -1001,7 +1001,6 @@ def sa_team_page() -> str:
         if not actions:
             actions.append(f'<a class="btn btn-primary sat-btn" href="{CONTACT_CTA}">Request an intro to {first}</a>')
         cards.append(f"""<article class="sat-card reveal" data-skills="{' '.join(m.get('skills', []))}">
-      <div class="sat-card-stripe" aria-hidden="true"></div>
       <div class="sat-avatar">{avatar}</div>
       <h3 class="sat-name">{name}</h3>
       <p class="sat-role">{escape(m.get("role", ""))}</p>

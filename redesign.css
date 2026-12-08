@@ -517,7 +517,6 @@ select {
 }
 .sat-card[hidden] { display: none; }
 .sat-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-soft); }
-.sat-card-stripe { position: absolute; top: 0; left: 0; right: 0; height: 6px; background: var(--sa-ribbon); }
 .sat-avatar {
   width: 112px;
   height: 112px;
