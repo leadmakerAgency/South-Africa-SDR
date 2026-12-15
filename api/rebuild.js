@@ -12,7 +12,8 @@
 // Safeguards: GET only, secret check (refuses everything when CRON_SECRET is
 // not set), and an upstream timeout. The hook URL is never logged or returned.
 
-const UPSTREAM_TIMEOUT_MS = 8000;
+// The deploy hook can take around 10 seconds to answer, so allow plenty of time.
+const UPSTREAM_TIMEOUT_MS = 30000;
 
 module.exports = async function handler(req, res) {
   res.setHeader("Cache-Control", "no-store");
