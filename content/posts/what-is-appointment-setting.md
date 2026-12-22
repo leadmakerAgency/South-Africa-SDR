@@ -4,10 +4,13 @@ slug: "what-is-appointment-setting"
 date: "2026-12-22"
 draft: false
 excerpt: "What is appointment setting? How B2B appointment setters book qualified sales meetings: the process, scripts, pricing models and how to choose a company."
+seo_title: "What Is Appointment Setting? B2B Guide, Scripts & Pricing"
 featured_image: "/media/what-is-appointment-setting.jpg"
+featured_image_alt: "B2B appointment setter wearing a headset at her desk in a sales office"
 tags:
   - "Appointment setting"
   - "B2B sales"
+  - "Lead generation"
 hero_emoji: "📈"
 ---
 
