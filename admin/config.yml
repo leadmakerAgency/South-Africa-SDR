@@ -19,7 +19,9 @@ collections:
       - { label: Publish Date,   name: date,           widget: datetime, format: "YYYY-MM-DD", date_format: "YYYY-MM-DD", time_format: false }
       - { label: Draft,          name: draft,          widget: boolean, default: false, required: false }
       - { label: Excerpt,        name: excerpt,        widget: text,    required: false }
+      - { label: SEO Title,      name: seo_title,      widget: string,  required: false, hint: "The title Google shows, about 50 to 60 characters. Leave blank to use the post title" }
       - { label: Featured Image, name: featured_image, widget: image,   required: false }
+      - { label: Image Description, name: featured_image_alt, widget: string, required: false, hint: "Describe the featured image for screen readers and Google. Leave blank to use the post title" }
       - { label: Hero Emoji,     name: hero_emoji,     widget: string,  required: false, default: "📈" }
       - { label: Tags,           name: tags,           widget: list,    required: false }
       - { label: Body,           name: body,           widget: markdown }

@@ -16,7 +16,7 @@
   </div>
 
   {% if featured_image %}
-  <img class="post-featured-image" src="{{ featured_image }}" alt="{{ title }}" loading="lazy" />
+  <img class="post-featured-image" src="{{ featured_image }}" alt="{{ featured_image_alt or title }}" />
   {% endif %}
 
   <div class="post-wrap">
@@ -41,6 +41,27 @@
     </div>
     {% endif %}
   </div>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": {{ title | dump | safe }},
+    "description": {{ (excerpt or "") | dump | safe }},
+    {% if featured_image %}"image": {{ (featured_image | absoluteUrl(site.url)) | dump | safe }},{% endif %}
+    "datePublished": "{{ date | isoDate }}",
+    "dateModified": "{{ date | isoDate }}",
+    "mainEntityOfPage": "{{ site.url }}{{ page.url }}",
+    "url": "{{ site.url }}{{ page.url }}",
+    "author": { "@type": "Organization", "name": "South Africa SDR", "url": "{{ site.url }}/" },
+    "publisher": {
+      "@type": "Organization",
+      "name": "South Africa SDR",
+      "url": "{{ site.url }}/",
+      "logo": { "@type": "ImageObject", "url": "{{ site.url }}/images/brand/favicon.svg" }
+    }
+  }
+  </script>
 
   <div class="blog-cta">
     <h2>Ready to build your South African SDR team?</h2>

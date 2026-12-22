@@ -22,13 +22,13 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#02403D" />
-  <title>{% if title %}{{ title }} | South Africa SDR{% else %}Blog | South Africa SDR{% endif %}</title>
+  <title>{% if seo_title %}{{ seo_title }}{% elif title %}{{ title }} | South Africa SDR{% else %}Blog | South Africa SDR{% endif %}</title>
   <meta name="description" content="{% if excerpt %}{{ excerpt }}{% else %}Practical guides on outbound, SDR strategy and offshore sales teams.{% endif %}" />
   {% if canonical %}<link rel="canonical" href="{{ canonical }}" />{% else %}<link rel="canonical" href="{{ site.url }}{{ page.url }}" />{% endif %}
   <link rel="icon" href="/images/brand/favicon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="/images/brand/favicon.svg" />
   <!-- OG -->
-  <meta property="og:title" content="{% if title %}{{ title }}{% else %}Blog | South Africa SDR{% endif %}" />
+  <meta property="og:title" content="{% if seo_title %}{{ seo_title }}{% elif title %}{{ title }}{% else %}Blog | South Africa SDR{% endif %}" />
   <meta property="og:description" content="{% if excerpt %}{{ excerpt }}{% else %}Practical guides on outbound, SDR strategy and offshore sales teams.{% endif %}" />
   <meta property="og:type" content="{% if layout == 'blog-post.njk' %}article{% else %}website{% endif %}" />
   <meta property="og:url" content="{{ site.url }}{{ page.url }}" />

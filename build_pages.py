@@ -1337,7 +1337,7 @@ def build_all():
 
     # APPOINTMENT SETTING
     appt_faqs = [
-        ("What is the difference between SDR and appointment setting?", "Appointment setters focus solely on booking qualified meetings. SDRs handle broader pipeline generation including prospecting and qualification."),
+        ("What is the difference between SDR and appointment setting?", "Appointment setters focus solely on booking qualified meetings. SDRs handle broader pipeline generation including prospecting and qualification. Our guide <a href=\"/blog/what-is-appointment-setting/\">What is appointment setting?</a> explains both roles in more detail."),
         ("Do you qualify leads before booking?", "Yes. Every meeting is qualified against your criteria before it lands on your calendar."),
         ("Can they work across time zones?", "Yes. We coordinate scheduling across UK, EU, and US time zones."),
     ]
