@@ -1327,6 +1327,7 @@ def build_all():
     sdr_faqs = [
         ("What does an outsourced SDR do?", "Prospecting, list building, multi-channel outreach, lead qualification, meeting booking, CRM hygiene, and activity reporting."),
         ("Is the rep dedicated to my accounts?", "Yes. Your rep works only your accounts, not a shared pool."),
+        ("Is an SDR the same as a BDR?", "Not quite. SDRs usually qualify inbound leads while BDRs prospect outbound, and our reps can do either or both. Our guide <a href=\"/blog/sdr-vs-bdr/\">SDR vs BDR</a> explains the difference."),
         ("What tools do they use?", "Yours. They plug into your CRM, dialler, and sequencer."),
         ("How quickly can they start?", "A trained rep can be ramping within about three weeks."),
         ("How much does it cost?", "Typically 55 to 65 percent less than a US or UK hire. Book a call for a tailored quote."),
