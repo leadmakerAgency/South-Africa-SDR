@@ -67,7 +67,7 @@ In practice, many companies use "customer service" and "customer support" for th
 
 ## What are the tiers of technical support?
 
-Technical support is usually split into levels, so that simple problems are solved fast and hard ones reach the right person. [Zendesk describes the common structure as tier 0 to tier 3](https://www.zendesk.com/blog/customer-service/support/set-support-tiers/), with a tier 4 in some industries.
+Technical support is usually split into levels, so that simple problems are solved fast and hard ones reach the right person. [Zendesk describes the common structure as tier 0 to tier 3](https://www.zendesk.com/blog/customer-service/support/set-support-tiers/), with a tier 4 in some industries. Our beginner guide explains [what technical support is](https://www.southafricasdr.com/blog/what-is-technical-support/) and what each tier does.
 
 - **Tier 0: self-service.** Help articles, FAQs and chatbots.
 - **Tier 1: first contact.** Known problems with a known fix, such as password resets, basic setup and common errors.
